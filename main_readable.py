@@ -560,10 +560,13 @@ def render():
 
 def main():
     img = render()
-    img.save("entry.png")
-    outdir = "/output"
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     if os.path.isdir(outdir):
         img.save(os.path.join(outdir, "entry.png"))
+    try:
+        img.save("entry.png")
+    except OSError:
+        pass
 
 
 if __name__ == "__main__":
