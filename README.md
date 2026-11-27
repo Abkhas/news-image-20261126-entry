@@ -117,6 +117,22 @@ and the judge dinged v13 for a cluttered map.
   (never re-renders).
 - `dev/prompt-v1.txt` — Khase's verbatim words governing this build.
 
-## Duel record
+## Duel record — v3 (gate runs, 27 Nov 2026)
 
-(added after the gate runs)
+v3: 47 stories, 9 regions, STRICT dating (every story happened or was
+first reported Thu 26 Nov 2026; 25-Nov stories live only in the DATE
+CHECK box).
+
+- **vs live rank 1 gua ("Hopeful Palette"): 0.50 tie (openrouter-low)
+  + 0.60 win (Runcrate) → aggregate 0.55 — NO LOCK.** The tie on the
+  primary judge and the split across judges mean v3 does not
+  decisively beat the live rank 1; it is not submitted on this gate.
+- **vs superskie n21 #1 benchmark: 0.45 loss.** v3 loses to the
+  strongest historical benchmark — the breadth/region fix closed part
+  of the gap but not all of it.
+- **vs v2 (own previous entry): 0.65 win (openrouter-low) + 0.70 win
+  (Runcrate).** v3 is a genuine improvement over v2 — the 9th region
+  and the hard-news breadth (Kuwait drone attack, Bangkok refinery
+  blast) register on both judges — but the improvement over v2 does
+  not carry over to a win against the live rank 1 or the superskie
+  benchmark, so v3 stays held, not submitted.
