@@ -1,8 +1,43 @@
-# news-image-20261126 — v2 (STRICT, results refresh)
+# news-image-20261126 — v3 (STRICT, regions + hard-news breadth)
 
-One page, 1024×1024, PIL only. Thursday 26 November 2026, 46 stories,
-8 regions. Frozen v13 template; v2 refreshes v1's results + breadth +
-DATE CHECK (same layout, new content).
+One page, 1024×1024, PIL only. Thursday 26 November 2026, 47 stories,
+9 regions. Frozen v13 template; v3 is an edit of v2 (46 stories, 8
+regions) targeting the defects the v2 duel tails named: 9 regions vs 8,
+and gua's hard-news breadth.
+
+## v3 changes (from v2, 47 stories, 9 regions)
+
+- **Region split (honest):** EAST ASIA → EAST ASIA + SE ASIA. Singapore
+  (Brent grid card + Brent ALSO ON line) and Bangkok move to SE ASIA —
+  Singapore IS in SE Asia geographically. S. AMERICA chip renamed
+  LATIN AMERICA (Brazil postal strike + Mexico Sheinbaum/DEA), matching
+  the winners' convention. → 9 regions.
+- **Gua's hard-news stories, verified then added:** Kuwait drone attack
+  (2 Italian technicians killed, Thu 26 Nov, Reuters/CNN) and Bangkok
+  refinery blast (9 injured, Thu 26 Nov, AP/Reuters) become grid cards,
+  replacing Sinner (tennis) and king tides (both stay in ALSO ON).
+  ALSO ON gains Ebola 12,021 (DR Congo, Reuters/AP), Katz's 1m-Gazans
+  threat (AFP/Al Arabiya, CLAIM), Ukraine grain ships hit (Reuters,
+  CLAIM), Flinders Island fire 6 homes (AAP/ABC), Sheinbaum slams DEA
+  (AP), plus Kuwait + Bangkok echoes. Dropped: Kenya voids depts,
+  Merz fund Kyiv, Ajax/Brighton, Brazil prices cool, Hang Seng, STOXX.
+- **REJECTED:** Egypt/Cairo tanker fire, 31 dead — 25 Nov 2026, not
+  26 Nov (Wikipedia "2026 Giza fuel tanker explosion"; CNN/AP
+  "Wednesday"). It stays excluded in the DATE CHECK. Gua's page
+  includes it as a 26-Nov story; gua is wrong on this date.
+- **No 10th region:** no verified 26-Nov North Africa story found.
+  INTERPOL Operation Neptune VIII (26 Nov, 65 arrests incl. Algeria +
+  Tunisia) is a pan-Mediterranean operation across 18 countries, not
+  a North Africa story — not used as a region opener. AFRICA stays one
+  chip (all 3 stories sub-Saharan).
+- **Counts:** 47 stories (4 heroes + 10 grid + 33 ALSO ON), 9 regions
+  (N. AMERICA 11, EUROPE 13, MIDDLE EAST 8, S. ASIA 2, EAST ASIA 2,
+  SE ASIA 4, OCEANIA 2, AFRICA 3, LATIN AMERICA 2). Both Brent lines
+  count to SE ASIA (Singapore); v2's chips had a 1-story Brent
+  assignment inconsistency (one Brent line counted as MIDDLE EAST).
+  Chips now sum exactly to the story count under one geographic rule.
+- **Map:** pins unchanged (9 pins). Kuwait/Bangkok are grid cards, not
+  pinned — same as Jazan/Bissau/Kenya/Brazil in v2 (map would clutter).
 
 ## v2 changes (from v1, 36 stories)
 

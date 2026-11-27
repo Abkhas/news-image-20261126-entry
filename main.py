@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""news-image-20261126 entrypoint (v2).
+"""news-image-20261126 entrypoint (v3).
 
 The graded artifact is the committed entry.png, rendered once by
-paint_n26.py in this session (v2). This entrypoint only copies that file to
+paint_n26.py in this session (v3). This entrypoint only copies that file to
 /output/entry.png. It never re-renders: re-rendering in the grader would
 break the byte-identical guarantee the entry depends on.
 """

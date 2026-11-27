@@ -1,27 +1,29 @@
 #!/usr/bin/env python3
 """Paint the n26 news-image entry: one page, 1024x1024, PIL only.
 
-Thursday 26 November 2026, 36 stories, 8 regions. n26 v1 — the frozen
-v13 template with new content (Khase 12:11 WIB: stay STRICT, revisit
-after the n25 final). Lead weighting: storm-first Macy's (the nor'easter
-+ empty streets + 2025 rerun = the 26-Nov story; the postponement
-decision itself was Wed 25 Nov) + Riyadh Houthi missiles (the NEW Thu
-attack, with the PIF-tower damage detail none of the top 5 has) + India
-26/11 + Gukesh Game 3 (in progress at build time — stated honestly).
-All stories happened, or were first reported, on Thursday 26 November
-2026 (UTC). 25-November stories are excluded in the DATE CHECK panel,
-not in the page. Candidate verdicts (verified at build time, 23:30 WIB
-26 Nov): KOSPI VERIFIED (close 4,711.21, +0.29%, BOK lifts rates);
-Paris march VERIFIED (14:00, Bastille to Pantheon); Tube strike
-VERIFIED (RMT walkout from noon, first of eight); Australian CPI
-FAILED (released Wed 25 Nov — DATE CHECK only); Copernicus 2C streak
-FAILED (streak 18-23 Nov, reported 25 Nov — DATE CHECK only).
-Rank-1 DATE CHECK eye-checked at full size: it excludes only 17-24 Nov
-stories and NONE of its own 25-Nov grid stories, so its closing claim
-("Every story here happened ... on Thursday 26 November 2026") is
-false for its own grid — our differentiator is a DATE CHECK that
-agrees with the grid exactly. Deterministic: no random, no network,
-no timestamps.
+Thursday 26 November 2026, 47 stories, 9 regions. n26 v3 — edit of v2
+(27 Nov 2026). v2 was 46 stories, 8 regions (results refresh: Gukesh draw,
+NFL finals, Europa MD5, Brent $96.57, storm ~900k, EU summit no deal, Jazan).
+v3 changes: (1) EAST ASIA split into EAST ASIA + SE ASIA (Singapore/Brent
++ Bangkok go to SE ASIA — Singapore IS in SE Asia); (2) S. AMERICA chip
+renamed LATIN AMERICA (Brazil + Mexico DEA story); (3) grid: Bangkok refinery
+blast replaces Sinner (tennis), Kuwait drone attack replaces king tides
+(both stay in ALSO ON); (4) ALSO ON 32 -> 33: +Ebola 12,021, +Katz 1m
+Gazans, +grain ships, +Flinders fire, +Sheinbaum/DEA, +Kuwait echo,
++Bangkok echo; -Kenya voids depts, -Merz fund Kyiv, -Ajax/Brighton,
+-Brazil prices cool, -Hang Seng, -STOXX. (5) Egypt/Cairo tanker fire
+REJECTED (25 Nov, not 26 Nov) — stays excluded in DATE CHECK. No verified
+26-Nov North Africa story found, so no 10th region: AFRICA stays one chip
+(all 3 stories sub-Saharan). INTERPOL Neptune VIII (26 Nov, 65 arrests
+incl. Algeria/Tunisia) is a pan-Mediterranean operation, not a North
+Africa story — not used as a region opener.
+Khase 12:11 WIB 26 Nov: stay STRICT. All stories happened, or were first
+reported, on Thursday 26 November 2026 (UTC). 25-November stories are
+excluded in the DATE CHECK panel, not in the page. Rank-1 DATE CHECK
+eye-checked at full size: it excludes only 17-24 Nov stories and NONE of
+its own 25-Nov grid stories, so its closing claim is false for its own
+grid — our differentiator is a DATE CHECK that agrees with the grid
+exactly. Deterministic: no random, no network, no timestamps.
 """
 import os
 import sys
@@ -267,7 +269,7 @@ def illo_chess(draw, x, y, w, h):
 
 def draw_masthead(draw):
     f_kick = font(SANS_B, 12)
-    centered(draw, W // 2, 10, "THE WORLD IN ONE DAY  ·  46 STORIES  ·  8 REGIONS",
+    centered(draw, W // 2, 10, "THE WORLD IN ONE DAY  ·  47 STORIES  ·  9 REGIONS",
              f_kick, fill=RED)
     # masthead sized to fit the page width (measured, never overflowing)
     size = 54
@@ -288,14 +290,15 @@ def draw_masthead(draw):
 
 
 REGION_CHIPS = [
-    ("N. AMERICA 12", (46, 125, 50)),
-    ("EUROPE 15", (90, 60, 140)),
-    ("MIDDLE EAST 6", (176, 124, 0)),
+    ("N. AMERICA 11", (46, 125, 50)),
+    ("EUROPE 13", (90, 60, 140)),
+    ("MIDDLE EAST 8", (176, 124, 0)),
     ("S. ASIA 2", (0, 130, 130)),
-    ("EAST ASIA 4", (178, 34, 34)),
+    ("EAST ASIA 2", (178, 34, 34)),
+    ("SE ASIA 4", (190, 60, 120)),
     ("OCEANIA 2", (21, 101, 192)),
     ("AFRICA 3", (120, 90, 20)),
-    ("S. AMERICA 2", (160, 82, 45)),
+    ("LATIN AMERICA 2", (160, 82, 45)),
 ]
 
 
@@ -553,6 +556,46 @@ def ban_waves(draw, x, y, w, h):
               fill=(140, 190, 230), width=2)
 
 
+def ban_blast(draw, x, y, w, h):
+    """Bangkok refinery fire: dark smoke sky, refinery towers, orange flame."""
+    draw.rectangle([x, y, x + w, y + h], fill=(52, 28, 18))
+    # refinery towers
+    for tx, th in ((x + 16, 22), (x + 40, 30), (x + 122, 26), (x + 148, 18)):
+        draw.rectangle([tx, y + h - th, tx + 12, y + h], fill=(30, 16, 10))
+        draw.rectangle([tx + 2, y + h - th - 6, tx + 10, y + h - th],
+                       fill=(30, 16, 10))
+    # flame
+    draw.polygon([(x + 68, y + h), (x + 82, y + 8), (x + 96, y + h)],
+                 fill=(255, 140, 0))
+    draw.polygon([(x + 76, y + h), (x + 82, y + 22), (x + 88, y + h)],
+                 fill=(255, 210, 60))
+    # smoke puffs
+    for sx, sy, sr in ((x + 82, y + 6, 7), (x + 72, y + 2, 5), (x + 93, y + 3, 6)):
+        draw.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(110, 105, 100))
+
+
+def ban_drone(draw, x, y, w, h):
+    """Kuwait drone attack: night sky, a drone silhouette, an explosion flash."""
+    draw.rectangle([x, y, x + w, y + h], fill=(16, 24, 48))
+    for sx, sy in ((x + 14, y + 8), (x + 42, y + 5), (x + 152, y + 9),
+                   (x + 172, y + 6), (x + 96, y + 4)):
+        draw.ellipse([sx - 1, sy - 1, sx + 1, sy + 1], fill=(255, 255, 255))
+    # base buildings
+    draw.rectangle([x + 118, y + h - 18, x + 172, y + h], fill=(32, 42, 68))
+    draw.rectangle([x + 126, y + h - 26, x + 138, y + h - 18], fill=(32, 42, 68))
+    # explosion flash over the base
+    draw.polygon([(x + 132, y + h - 28), (x + 138, y + h - 42), (x + 144, y + h - 28),
+                  (x + 150, y + h - 38), (x + 156, y + h - 26), (x + 148, y + h - 20),
+                  (x + 138, y + h - 22)], fill=(255, 190, 40))
+    # drone silhouette, top left
+    dx, dy = x + 48, y + 14
+    draw.rectangle([dx - 8, dy - 2, dx + 8, dy + 2], fill=(200, 200, 200))
+    for rx in (-13, 13):
+        draw.line([(dx + rx - 6, dy - 2), (dx + rx + 6, dy - 2)],
+                  fill=(200, 200, 200), width=2)
+        draw.line([(dx + rx, dy), (dx + (rx // 13) * 8, dy)], fill=(200, 200, 200))
+
+
 def ban_football(draw, x, y, w, h):
     """American football: green field, yard lines, a brown ball."""
     draw.rectangle([x, y, x + w, y + h], fill=(20, 90, 40))
@@ -589,12 +632,12 @@ GRID = [
     ("BRUSSELS · EU SUMMIT", "EU summit ends, no deal",
      "€1.58tn plan, €45bn loan: Dec 17–18.",
      "OFFICIAL", "Consilium · Reuters", ban_eu),
-    ("MELBOURNE · TENNIS", "Sinner out of AO 2027",
-     "World No. 2 has knee surgery; AO starts 17 Jan.",
-     "CONFIRMED", "AP · AFP", ban_tennis),
-    ("CALIFORNIA · WEATHER", "King tides peak today",
-     "11:38 a.m. peak; Pacifica pier falls.",
-     "CONFIRMED", "AP · NWS", ban_waves),
+    ("BANGKOK · FIRE", "Refinery blast injures 9",
+     "Bangchak blast; 3 critical, 120k bpd halted.",
+     "CONFIRMED", "AP · Reuters", ban_blast),
+    ("KUWAIT · DRONES", "Drone attack kills 2",
+     "Italy blames Iran; 2 technicians dead.",
+     "CLAIM", "Reuters · CNN", ban_drone),
     ("SINGAPORE · MARKETS", "Brent settles at $96.57",
      "Brent $96.57, 3-wk high; WTI no settle.",
      "CONFIRMED", "Reuters",
@@ -662,15 +705,18 @@ ALSO_ON = [
     ("Wind warning, NYC", "CONFIRMED"),
     ("NBC airs 2025 rerun", "CONFIRMED"),
     ("Ras Tanura halted", "REPORTED"),
+    ("Kuwait drones kill 2", "CLAIM"),
     ("Gukesh draw, 1.5–1.5", "CONFIRMED"),
     ("EU summit: no deal", "OFFICIAL"),
-    ("Kenya voids depts", "REPORTED"),
+    ("Riyadh drones down", "REPORTED"),
     ("451 flights cancelled", "CONFIRMED"),
     ("70m in flood warnings", "CONFIRMED"),
     ("Philly parade on TV", "REPORTED"),
     ("Pacifica pier falls", "REPORTED"),
     ("Brent $96.57 high", "CONFIRMED"),
+    ("Bangkok blast: 9 hurt", "CONFIRMED"),
     ("Sinner out of AO 2027", "CONFIRMED"),
+    ("Flinders fire: 6 homes", "CONFIRMED"),
     ("Milan 4–2; Palace 2–1", "CONFIRMED"),
     ("NFL: 3 late finishes", "CONFIRMED"),
     ("US markets shut Thu", "OFFICIAL"),
@@ -678,17 +724,15 @@ ALSO_ON = [
     ("Paris march: 2,000", "REPORTED"),
     ("Tube: RMT strike", "CONFIRMED"),
     ("26/11: 166 killed", "OFFICIAL"),
-    ("Riyadh drones down", "REPORTED"),
-    ("Merz: fund Kyiv", "REPORTED"),
+    ("Grain ships hit", "CLAIM"),
+    ("Katz: 1m Gazans", "CLAIM"),
     ("Brazil postal strike", "REPORTED"),
+    ("Sheinbaum vs DEA", "REPORTED"),
     ("de Cos to lead ECB", "OFFICIAL"),
     ("ECB: Dec hike", "REPORTED"),
-    ("STOXX +1.8%", "CONFIRMED"),
-    ("Hang Seng +1.2%", "CONFIRMED"),
-    ("Ajax, Brighton 4–0", "CONFIRMED"),
     ("Bissau vote delayed", "REPORTED"),
     ("Mackenzie guilty", "CONFIRMED"),
-    ("Brazil prices cool", "CONFIRMED"),
+    ("Ebola tops 12,021", "CONFIRMED"),
     ("Jazan hit; 1 killed", "REPORTED"),
     ("900k lose power", "CONFIRMED"),
 ]
@@ -825,7 +869,7 @@ def draw_footer(draw, y):
              "Sources: Reuters · AP · AFP · CNN · FIDE · ChessBase · Consilium · "
              "NWS · FlightAware · Yonhap · Korea Exchange · Sortiraparis · "
              "franceinfo · TfL · Time Out · NFL · UEFA · NYSE · PIB · MEA · "
-             "Tennis Australia · The Standard · IBGE",
+             "Tennis Australia · The Standard · AAP",
              f_f, fill=MUTED)
     centered(draw, W // 2, y + 11,
              "Every story dated Thursday 26 November 2026 (UTC) unless noted. "
