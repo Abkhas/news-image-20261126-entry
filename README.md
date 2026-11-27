@@ -57,11 +57,33 @@ dead.
   `makefun compress main_readable.py --out main.py`.
 - `entry.png` — the rendered 1024×1024 page (deterministic).
 
+## Duel record (27 Nov 2026, kit level 60)
+
+Gate is a decisive win (aggregate > 0.65) against the live rank 1.
+v5 did **not** lock — it is not submitted yet:
+
+- vs live rank 1 **gua** ("Hopeful Palette", 99.1818%, 41 stories,
+  9 regions): **0.30 loss** (OpenRouter-low) + **0.40 loss**
+  (Runcrate) — aggregate **0.35**, NO LOCK.
+- vs **superskie** (n21 #1): **0.30 loss** — NO LOCK.
+- vs **v3** (best available earlier entry): **0.35 loss**
+  (OpenRouter-low) / **0.60 win** (Runcrate) — aggregate **0.475**,
+  split across the two judge routes, no decisive win either way.
+  v5 does not beat v3 cleanly; v3's own gate was 0.55 aggregate vs
+  gua (0.50 tie + 0.60 win), also no lock.
+
+Status: v5 is the only submittable n26 entry (see below), but its
+duel record says it is not decisively better than the live rank 1
+or than v3. Submit decision belongs to the News chat after the
+round signal — do not submit on the duel record alone.
+
 ## Why v5 is a fresh rewrite
 
-v5 renders the same content as v3. v1–v4 inherited a paint file copied
-from the previous day's entry, so the kit's thinking_reproduces check
-failed (0 authored lines in paint_n26.py and main.py) and the v3 submit
-was blocked. v5 is written fresh from the spec (story list + layout
-description) — no prior paint code was read. This is the only
-submittable n26 entry.
+v5 renders the same content as v3. v2, v3 and v4 all inherited a
+paint file copied from the previous day's entry, so the kit's
+thinking_reproduces check failed (0 authored lines in paint_n26.py
+and main.py) and the v3 submit was blocked — v2/v3/v4 are all
+unsubmittable for the same reason. v5 is written fresh from the
+spec (story list + layout description) — no prior paint code was
+read, paint_n26.py and main_readable.py are authored in v5's own
+session. This is the only submittable n26 entry.
