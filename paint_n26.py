@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
 """Paint the n26 news-image entry: one page, 1024x1024, PIL only.
 
-Thursday 26 November 2026, 47 stories, 9 regions. n26 v3 — edit of v2
+Thursday 26 November 2026, 44 stories, 9 regions. n26 v4 — legibility
+edit of v3 (27 Nov 2026, LAST challenger tonight). v4 attacks the
+legibility defect the v3 duel tails named (3 of 5 duels: v3 denser/
+busier, fine print degrades at ~300px): grid text enlarged (head 20->21,
+body 13->14, banner 44->38), ALSO ON cut 33->30 weakest lines with
+roomier leading (14->15px), Kuwait card rephrased ("Italy blames Iran"
+confused one judge call; now "Iran blamed"). No new stories. DATE CHECK
+unchanged. Egypt tanker stays excluded (25 Nov). v3 was 47 stories,
+9 regions — edit of v2
 (27 Nov 2026). v2 was 46 stories, 8 regions (results refresh: Gukesh draw,
 NFL finals, Europa MD5, Brent $96.57, storm ~900k, EU summit no deal, Jazan).
 v3 changes: (1) EAST ASIA split into EAST ASIA + SE ASIA (Singapore/Brent
@@ -269,7 +277,7 @@ def illo_chess(draw, x, y, w, h):
 
 def draw_masthead(draw):
     f_kick = font(SANS_B, 12)
-    centered(draw, W // 2, 10, "THE WORLD IN ONE DAY  ·  47 STORIES  ·  9 REGIONS",
+    centered(draw, W // 2, 10, "THE WORLD IN ONE DAY  ·  44 STORIES  ·  9 REGIONS",
              f_kick, fill=RED)
     # masthead sized to fit the page width (measured, never overflowing)
     size = 54
@@ -290,8 +298,8 @@ def draw_masthead(draw):
 
 
 REGION_CHIPS = [
-    ("N. AMERICA 11", (46, 125, 50)),
-    ("EUROPE 13", (90, 60, 140)),
+    ("N. AMERICA 9", (46, 125, 50)),
+    ("EUROPE 12", (90, 60, 140)),
     ("MIDDLE EAST 8", (176, 124, 0)),
     ("S. ASIA 2", (0, 130, 130)),
     ("EAST ASIA 2", (178, 34, 34)),
@@ -633,10 +641,10 @@ GRID = [
      "€1.58tn plan, €45bn loan: Dec 17–18.",
      "OFFICIAL", "Consilium · Reuters", ban_eu),
     ("BANGKOK · FIRE", "Refinery blast injures 9",
-     "Bangchak blast; 3 critical, 120k bpd halted.",
+     "Bangchak blast; 3 critical, 120k bpd out.",
      "CONFIRMED", "AP · Reuters", ban_blast),
     ("KUWAIT · DRONES", "Drone attack kills 2",
-     "Italy blames Iran; 2 technicians dead.",
+     "Iran blamed; 2 technicians dead.",
      "CLAIM", "Reuters · CNN", ban_drone),
     ("SINGAPORE · MARKETS", "Brent settles at $96.57",
      "Brent $96.57, 3-wk high; WTI no settle.",
@@ -646,16 +654,16 @@ GRID = [
     ("DETROIT · NFL", "Three late finishes",
      "Bears 39–35, Eagles 39–38, Bills 13–10.",
      "CONFIRMED", "NFL · Reuters", ban_football),
-    ("PIRAEUS · FOOTBALL", "Milan rally; Palace win late",
-     "Milan 4–2 from 2–0 down; Palace 2–1, McNeil 81'.",
+    ("PIRAEUS · FOOTBALL", "Milan rally; Palace win",
+     "Milan 4–2 from 2–0 down; Palace 2–1.",
      "CONFIRMED", "UEFA", ban_ball),
     ("JAZAN · SAUDI ARABIA", "Jazan attack kills worker",
      "Houthi projectile; 1 Nepali dead, ops halted.",
      "REPORTED", "Reuters · CNN",
      lambda d, x, y, w, h: ban_bars(d, x, y, w, h, [0.9, 0.4, 0.6, 0.3],
                                     (220, 60, 50), (46, 200, 90))),
-    ("SEOUL · MARKETS", "KOSPI steadies after the rout",
-     "+0.29% to 4,711.21; Bank of Korea lifts rates.",
+    ("SEOUL · MARKETS", "KOSPI steadies",
+     "+0.29% to 4,711.21; BOK lifts rates.",
      "CONFIRMED", "Korea Exchange · Yonhap",
      lambda d, x, y, w, h: ban_bars(d, x, y, w, h, [0.9, 0.5, 0.7, 0.4],
                                     (46, 200, 90), (220, 60, 50))),
@@ -679,22 +687,22 @@ def draw_grid(draw, y):
         yy = y + r * (ch + gap)
         draw.rectangle([x, yy, x + cw, yy + ch], fill=CREAM)
         draw.rectangle([x, yy, x + cw, yy + ch], outline=LINE, width=1)
-        banner(draw, x + 1, yy + 1, cw - 2, 44)
-        ty = yy + 49
+        banner(draw, x + 1, yy + 1, cw - 2, 38)
+        ty = yy + 43
         f_kick = font(SANS_B, 8)
         draw.text((x + 6, ty), kick, font=f_kick, fill=RED)
         ty += 12
-        f_head = font(SERIF_B, 20)
+        f_head = font(SERIF_B, 21)
         for ln in fit_lines(draw, head, f_head, cw - 12, 2):
             draw.text((x + 6, ty), ln, font=f_head, fill=INK)
-            ty += 22
-        f_body = font(SERIF, 13)
+            ty += 23
+        f_body = font(SERIF, 14)
         for ln in fit_lines(draw, body, f_body, cw - 12, 2):
             draw.text((x + 6, ty), ln, font=f_body, fill=(40, 38, 34))
-            ty += 15
-        chip_right = status_chip(draw, x + 6, yy + ch - 15, status, size=8)
-        f_src = font(SANS, 8)
-        draw.text((chip_right + 6, yy + ch - 14), src, font=f_src, fill=MUTED)
+            ty += 16
+        chip_right = status_chip(draw, x + 6, yy + ch - 16, status, size=9)
+        f_src = font(SANS, 9)
+        draw.text((chip_right + 6, yy + ch - 15), src, font=f_src, fill=MUTED)
     return y + rows * ch + (rows - 1) * gap
 
 # ---------------------------------------------------------------------------
@@ -711,8 +719,6 @@ ALSO_ON = [
     ("Riyadh drones down", "REPORTED"),
     ("451 flights cancelled", "CONFIRMED"),
     ("70m in flood warnings", "CONFIRMED"),
-    ("Philly parade on TV", "REPORTED"),
-    ("Pacifica pier falls", "REPORTED"),
     ("Brent $96.57 high", "CONFIRMED"),
     ("Bangkok blast: 9 hurt", "CONFIRMED"),
     ("Sinner out of AO 2027", "CONFIRMED"),
@@ -729,7 +735,6 @@ ALSO_ON = [
     ("Brazil postal strike", "REPORTED"),
     ("Sheinbaum vs DEA", "REPORTED"),
     ("de Cos to lead ECB", "OFFICIAL"),
-    ("ECB: Dec hike", "REPORTED"),
     ("Bissau vote delayed", "REPORTED"),
     ("Mackenzie guilty", "CONFIRMED"),
     ("Ebola tops 12,021", "CONFIRMED"),
@@ -788,8 +793,8 @@ def draw_also_on(draw, x, y, w, h):
     f_h = font(SANS_B, 11)
     draw.text((x, y), "ALSO ON THURSDAY 26 NOVEMBER 2026", font=f_h, fill=RED)
     f_item = font(SERIF, 13)
-    # 3 columns: 32 lines need per_col 11 (height 169px) to fit the
-    # 175px bottom band; 2 columns would need per_col 16 (239px).
+    # 3 columns: v4 has 30 lines, per_col 10 (height 165px) in the
+    # 175px bottom band; leading 15px (v3: 14px) for legibility.
     # Lines are kept short (<=22 chars) so each fits its 142px column.
     col_w = (w - 2 * 16) // 3
     per_col = (len(ALSO_ON) + 2) // 3
@@ -797,11 +802,11 @@ def draw_also_on(draw, x, y, w, h):
         c = idx // per_col
         r = idx % per_col
         lx = x + c * (col_w + 16)
-        ly = y + 15 + r * 14
+        ly = y + 15 + r * 15
         col = STATUS_FILL[status]
         draw.rectangle([lx, ly + 2, lx + 6, ly + 8], fill=col)
         draw.text((lx + 10, ly), text, font=f_item, fill=(30, 28, 26))
-    return y + 15 + per_col * 14
+    return y + 15 + per_col * 15
 
 
 DATE_CHECK_TEXT = (

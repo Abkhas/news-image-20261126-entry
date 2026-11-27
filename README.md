@@ -1,9 +1,42 @@
-# news-image-20261126 — v3 (STRICT, regions + hard-news breadth)
+# news-image-20261126 — v4 (STRICT, legibility)
 
-One page, 1024×1024, PIL only. Thursday 26 November 2026, 47 stories,
-9 regions. Frozen v13 template; v3 is an edit of v2 (46 stories, 8
-regions) targeting the defects the v2 duel tails named: 9 regions vs 8,
-and gua's hard-news breadth.
+One page, 1024×1024, PIL only. Thursday 26 November 2026, 44 stories,
+9 regions. Frozen v13 template; v4 is a legibility edit of v3 (47
+stories, 9 regions) — the LAST challenger tonight — targeting the
+defect the v3 duel tails named (3 of 5 duels: v3 denser/busier, fine
+print degrades at ~300px).
+
+## v4 changes (from v3, 44 stories, 9 regions)
+
+- **Grid text enlarged:** head 20→21px serif bold (leading 23), body
+  13→14px serif (leading 16), banner 44→38px to make room, status
+  chip 8→9px + source 8→9px. Card height stays 152px; worst-case
+  content bottom 133px vs chip row 136px (layout-checked).
+- **Shortened to fit the larger grid type (facts kept):** Milan head
+  "Milan rally; Palace win late" → "Milan rally; Palace win", body
+  drops the McNeil 81' detail (both scores kept); KOSPI head "KOSPI
+  steadies after the rout" → "KOSPI steadies", body "Bank of Korea"
+  → "BOK"; Bangkok body "120k bpd halted" → "120k bpd out".
+- **Kuwait card rephrased:** body "Italy blames Iran; 2 technicians
+  dead." → "Iran blamed; 2 technicians dead." — the "Italy blames
+  Iran" wording briefly confused one judge call (read as a football
+  match, resolved as "Not fatal"). The fact is unchanged (Italian FM
+  blamed Iran, Iran denies; CLAIM chip hedges it).
+- **ALSO ON 33→30 (44 stories):** cut the 3 weakest lines — "Philly
+  parade on TV" (local TV note), "Pacifica pier falls" (local
+  infrastructure), "ECB: Dec hike" (forward expectation, weakest
+  event). None of the verified hard-news stories was cut (Kuwait,
+  Bangkok, Ebola 12,021, Katz 1m Gazans, grain ships, Flinders fire,
+  Sheinbaum/DEA all stay). Leading 14→15px (roomier); font stays 13px
+  (14px would overflow 8 lines in the 142px columns — measured).
+- **Counts:** 44 stories (4 heroes + 10 grid + 30 ALSO ON), 9 regions
+  (N. AMERICA 9, EUROPE 12, MIDDLE EAST 8, S. ASIA 2, EAST ASIA 2,
+  SE ASIA 4, OCEANIA 2, AFRICA 3, LATIN AMERICA 2). Chips: Philly +
+  Pacifica were N. AMERICA (11→9), ECB Dec hike was EUROPE (13→12).
+  Chips sum exactly to the story count under one geographic rule.
+- **Unchanged:** DATE CHECK (exclusions + "Not yet"), the 9 region
+  chips, heroes, stats, timeline, map, footer. No new stories. Egypt
+  tanker fire stays excluded (25 Nov).
 
 ## v3 changes (from v2, 47 stories, 9 regions)
 
