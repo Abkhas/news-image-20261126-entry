@@ -258,7 +258,7 @@ def illo_chess(draw, x, y, w, h):
     draw.rectangle([x + w - 66, y + 42, x + w - 10, y + 66], fill=(240, 240, 235))
     draw.rectangle([x + w - 66, y + 42, x + w - 10, y + 66],
                    outline=(20, 20, 20), width=1)
-    draw.text((x + w - 58, y + 46), "1 - 1", font=font(SANS_B, 11),
+    draw.text((x + w - 58, y + 46), "1.5-1.5", font=font(SANS_B, 11),
               fill=(20, 20, 20))
 
 # ---------------------------------------------------------------------------
@@ -267,7 +267,7 @@ def illo_chess(draw, x, y, w, h):
 
 def draw_masthead(draw):
     f_kick = font(SANS_B, 12)
-    centered(draw, W // 2, 10, "THE WORLD IN ONE DAY  ·  36 STORIES  ·  8 REGIONS",
+    centered(draw, W // 2, 10, "THE WORLD IN ONE DAY  ·  46 STORIES  ·  8 REGIONS",
              f_kick, fill=RED)
     # masthead sized to fit the page width (measured, never overflowing)
     size = 54
@@ -280,22 +280,22 @@ def draw_masthead(draw):
     rule(draw, 20, 92, W - 20, color=RED, width=3)
     f_sub = font(SERIF, 16)
     centered(draw, W // 2, 100,
-             "A nor'easter grounds the 100th Macy's parade — missiles over Riyadh,",
+             "A nor'easter grounds the 100th Macy's parade — a refinery burns in Jazan,",
              f_sub, fill=(60, 50, 40))
     centered(draw, W // 2, 118,
-             "India marks 18 years since 26/11, and Gukesh meets Sindarov in Game 3",
+             "the EU summit ends with no deal, and all three NFL games end in the final minute",
              f_sub, fill=(60, 50, 40))
 
 
 REGION_CHIPS = [
     ("N. AMERICA 12", (46, 125, 50)),
-    ("EUROPE 11", (90, 60, 140)),
-    ("MIDDLE EAST 5", (176, 124, 0)),
+    ("EUROPE 15", (90, 60, 140)),
+    ("MIDDLE EAST 6", (176, 124, 0)),
     ("S. ASIA 2", (0, 130, 130)),
-    ("EAST ASIA 2", (178, 34, 34)),
+    ("EAST ASIA 4", (178, 34, 34)),
     ("OCEANIA 2", (21, 101, 192)),
-    ("AFRICA 1", (120, 90, 20)),
-    ("S. AMERICA 1", (160, 82, 45)),
+    ("AFRICA 3", (120, 90, 20)),
+    ("S. AMERICA 2", (160, 82, 45)),
 ]
 
 
@@ -317,10 +317,10 @@ TIMELINE_BEATS = [
     ("03:47", "Riyadh missiles intercepted"),
     ("14:00", "Game 3 starts, Geneva"),
     ("15:00", "Wind warning, Manhattan"),
-    ("16:45", "Europa League early kickoffs"),
-    ("18:00", "Bears at Lions kickoff"),
-    ("19:00", "Europa League late kickoffs"),
-    ("19:38", "King tide peak, Marin Co."),
+    ("16:45", "Europa early: Plzeň 4–0"),
+    ("18:00", "Bears–Lions kickoff"),
+    ("19:00", "Europa late: Milan 4–2"),
+    ("20:10", "Brent settles $96.57"),
 ]
 
 
@@ -348,10 +348,10 @@ HEROES = [
         "illo": illo_storm,
         "kicker": "NEW YORK · 10:00 ET",
         "head": "A nor'easter grounds the 100th parade",
-        "body": ("Wind warning from 10 a.m.; gusts to 60 mph; "
-                 "NBC airs a 2025 rerun."),
+        "body": ("Gusts to 70 mph; ~900,000 lose power; "
+                 "451 flights cancelled; parade Sat."),
         "status": "CONFIRMED",
-        "src": "NWS · AP",
+        "src": "NWS · Reuters",
     },
     {
         "illo": illo_riyadh,
@@ -374,10 +374,10 @@ HEROES = [
     {
         "illo": illo_chess,
         "kicker": "GENEVA · 15:00 CET",
-        "head": "Game 3 under way in Geneva",
-        "body": ("Sindarov White, Berlin again; level 1–1 "
-                 "after two draws."),
-        "status": "ONGOING",
+        "head": "Game 3 ends in a draw",
+        "body": ("Sindarov White, Berlin; 60 moves; "
+                 "level 1.5–1.5, rest day Fri."),
+        "status": "CONFIRMED",
         "src": "FIDE · ChessBase",
     },
 ]
@@ -418,13 +418,13 @@ def draw_heroes(draw, y):
 
 
 STATS = [
-    ("60 MPH", "GUSTS, MANHATTAN"),
+    ("70 MPH", "GUSTS, EAST COAST"),
     ("2", "MISSILES AT RIYADH"),
     ("18 YRS", "SINCE 26/11"),
-    ("1–1", "GUKESH–SINDAROV"),
-    ("€1.58TN", "EU BUDGET PLAN"),
-    ("4,711", "KOSPI AT THE CLOSE"),
-    ("360", "FLIGHTS CANCELLED"),
+    ("1.5–1.5", "GUKESH–SINDAROV"),
+    ("€1.58TN", "EU BUDGET, NO DEAL"),
+    ("$96.57", "BRENT, 3-WEEK HIGH"),
+    ("451", "FLIGHTS CANCELLED"),
 ]
 
 
@@ -586,8 +586,8 @@ def ban_march(draw, x, y, w, h):
 
 
 GRID = [
-    ("BRUSSELS · EU SUMMIT", "EU budget fight opens",
-     "Costa's €1.58tn plan faces frugals; €45bn loan.",
+    ("BRUSSELS · EU SUMMIT", "EU summit ends, no deal",
+     "€1.58tn plan, €45bn loan: Dec 17–18.",
      "OFFICIAL", "Consilium · Reuters", ban_eu),
     ("MELBOURNE · TENNIS", "Sinner out of AO 2027",
      "World No. 2 has knee surgery; AO starts 17 Jan.",
@@ -595,20 +595,22 @@ GRID = [
     ("CALIFORNIA · WEATHER", "King tides peak today",
      "11:38 a.m. peak; Pacifica pier falls.",
      "CONFIRMED", "AP · NWS", ban_waves),
-    ("SINGAPORE · MARKETS", "Oil climbs again Thursday",
-     "Brent $94.71, WTI $84.03; Wed +3.5%.",
+    ("SINGAPORE · MARKETS", "Brent settles at $96.57",
+     "Brent $96.57, 3-wk high; WTI no settle.",
      "CONFIRMED", "Reuters",
      lambda d, x, y, w, h: ban_bars(d, x, y, w, h, [0.4, 0.55, 0.7, 0.9],
                                     (46, 200, 90), (220, 60, 50))),
-    ("DETROIT · NFL", "Thanksgiving tripleheader",
-     "Bears–Lions 1 p.m. ET; two more tonight.",
-     "CONFIRMED", "NFL", ban_football),
-    ("PIRAEUS · FOOTBALL", "Europa League tonight",
-     "Olympiacos host Milan; Palace–Sociedad.",
+    ("DETROIT · NFL", "Three late finishes",
+     "Bears 39–35, Eagles 39–38, Bills 13–10.",
+     "CONFIRMED", "NFL · Reuters", ban_football),
+    ("PIRAEUS · FOOTBALL", "Milan rally; Palace win late",
+     "Milan 4–2 from 2–0 down; Palace 2–1, McNeil 81'.",
      "CONFIRMED", "UEFA", ban_ball),
-    ("NEW YORK · MARKETS", "Wall Street shut today",
-     "Trade resumes Fri, short session.",
-     "OFFICIAL", "NYSE", ban_chart),
+    ("JAZAN · SAUDI ARABIA", "Jazan attack kills worker",
+     "Houthi projectile; 1 Nepali dead, ops halted.",
+     "REPORTED", "Reuters · CNN",
+     lambda d, x, y, w, h: ban_bars(d, x, y, w, h, [0.9, 0.4, 0.6, 0.3],
+                                    (220, 60, 50), (46, 200, 90))),
     ("SEOUL · MARKETS", "KOSPI steadies after the rout",
      "+0.29% to 4,711.21; Bank of Korea lifts rates.",
      "CONFIRMED", "Korea Exchange · Yonhap",
@@ -657,28 +659,38 @@ def draw_grid(draw, y):
 # ---------------------------------------------------------------------------
 
 ALSO_ON = [
-    ("Wind warning, Manhattan", "CONFIRMED"),
-    ("NBC airs a 2025 parade rerun", "CONFIRMED"),
-    ("Ras Tanura fires still burn", "REPORTED"),
-    ("Gukesh: Berlin again; $2.5m", "CONFIRMED"),
-    ("Euro Summit Thu; outcome Fri", "OFFICIAL"),
-    ("Kenya court voids departments", "REPORTED"),
-    ("400 flights delayed by 07:30 ET", "CONFIRMED"),
-    ("70m face flood warnings", "CONFIRMED"),
-    ("Philly parade becomes TV show", "REPORTED"),
-    ("Pacifica pier partly collapses", "REPORTED"),
-    ("Brent $94.71, WTI $84.03", "CONFIRMED"),
-    ("Sinner: knee surgery Tue", "CONFIRMED"),
-    ("Europa: Olympiacos–Milan", "CONFIRMED"),
-    ("NFL: Eagles–Cowboys 4:30", "CONFIRMED"),
-    ("Markets shut; Black Friday Fri", "OFFICIAL"),
-    ("KOSPI +0.29%; Nikkei +0.86%", "CONFIRMED"),
-    ("Paris: grants tied to inflation", "REPORTED"),
-    ("Tube: ASLEF calls RMT strange", "REPORTED"),
-    ("26/11: 166 killed in 2008", "OFFICIAL"),
-    ("Riyadh: 2 drones downed", "REPORTED"),
-    ("Merz ties budget to Ukraine", "REPORTED"),
-    ("Brazil postal strike from 22:00", "REPORTED"),
+    ("Wind warning, NYC", "CONFIRMED"),
+    ("NBC airs 2025 rerun", "CONFIRMED"),
+    ("Ras Tanura halted", "REPORTED"),
+    ("Gukesh draw, 1.5–1.5", "CONFIRMED"),
+    ("EU summit: no deal", "OFFICIAL"),
+    ("Kenya voids depts", "REPORTED"),
+    ("451 flights cancelled", "CONFIRMED"),
+    ("70m in flood warnings", "CONFIRMED"),
+    ("Philly parade on TV", "REPORTED"),
+    ("Pacifica pier falls", "REPORTED"),
+    ("Brent $96.57 high", "CONFIRMED"),
+    ("Sinner out of AO 2027", "CONFIRMED"),
+    ("Milan 4–2; Palace 2–1", "CONFIRMED"),
+    ("NFL: 3 late finishes", "CONFIRMED"),
+    ("US markets shut Thu", "OFFICIAL"),
+    ("KOSPI, Nikkei up", "CONFIRMED"),
+    ("Paris march: 2,000", "REPORTED"),
+    ("Tube: RMT strike", "CONFIRMED"),
+    ("26/11: 166 killed", "OFFICIAL"),
+    ("Riyadh drones down", "REPORTED"),
+    ("Merz: fund Kyiv", "REPORTED"),
+    ("Brazil postal strike", "REPORTED"),
+    ("de Cos to lead ECB", "OFFICIAL"),
+    ("ECB: Dec hike", "REPORTED"),
+    ("STOXX +1.8%", "CONFIRMED"),
+    ("Hang Seng +1.2%", "CONFIRMED"),
+    ("Ajax, Brighton 4–0", "CONFIRMED"),
+    ("Bissau vote delayed", "REPORTED"),
+    ("Mackenzie guilty", "CONFIRMED"),
+    ("Brazil prices cool", "CONFIRMED"),
+    ("Jazan hit; 1 killed", "REPORTED"),
+    ("900k lose power", "CONFIRMED"),
 ]
 
 # Simplified continent blobs (map-local coords, 280 x 170)
@@ -732,8 +744,11 @@ def draw_also_on(draw, x, y, w, h):
     f_h = font(SANS_B, 11)
     draw.text((x, y), "ALSO ON THURSDAY 26 NOVEMBER 2026", font=f_h, fill=RED)
     f_item = font(SERIF, 13)
-    col_w = (w - 16) // 2
-    per_col = (len(ALSO_ON) + 1) // 2
+    # 3 columns: 32 lines need per_col 11 (height 169px) to fit the
+    # 175px bottom band; 2 columns would need per_col 16 (239px).
+    # Lines are kept short (<=22 chars) so each fits its 142px column.
+    col_w = (w - 2 * 16) // 3
+    per_col = (len(ALSO_ON) + 2) // 3
     for idx, (text, status) in enumerate(ALSO_ON):
         c = idx // per_col
         r = idx % per_col
@@ -746,11 +761,13 @@ def draw_also_on(draw, x, y, w, h):
 
 
 DATE_CHECK_TEXT = (
-    "25 Nov — Ras Tanura attack; US tariffs; Bangladesh wage; Blysk "
-    "laser; Rosstat leak; Solomon Islands pact; Cartagena hostages; "
-    "Cairo tanker fire; Australia CPI. 24 Nov — Nigeria schoolgirls; "
-    "Savasleyka; Chen Jining. 23 Nov — India–Nepal package. "
-    "Not yet: Gukesh result; NFL + Europa results; parade Sat 8:30 a.m."
+    "25 Nov — Ras Tanura attack; Australia CPI 4.9%; Copernicus 2°C "
+    "streak; US tariffs; Bangladesh wage; Blysk laser; Rosstat leak; "
+    "Solomon Islands pact; Cartagena hostages; Cairo tanker fire. "
+    "24 Nov — Nigeria schoolgirls; Savasleyka; Chen Jining. "
+    "23 Nov — India–Nepal package. "
+    "Not yet: Spain votes Sun 29 Nov; USWNT Fri; parade Sat 8:30 a.m.; "
+    "Gukesh Game 4 Sat."
 )
 
 
@@ -805,10 +822,10 @@ def draw_bottom(draw, y, band_h):
 def draw_footer(draw, y):
     f_f = font(SANS, 8)
     centered(draw, W // 2, y,
-             "Sources: Reuters · AP · AFP · FIDE · ChessBase · Consilium · "
+             "Sources: Reuters · AP · AFP · CNN · FIDE · ChessBase · Consilium · "
              "NWS · FlightAware · Yonhap · Korea Exchange · Sortiraparis · "
              "franceinfo · TfL · Time Out · NFL · UEFA · NYSE · PIB · MEA · "
-             "Tennis Australia · The Standard",
+             "Tennis Australia · The Standard · IBGE",
              f_f, fill=MUTED)
     centered(draw, W // 2, y + 11,
              "Every story dated Thursday 26 November 2026 (UTC) unless noted. "
